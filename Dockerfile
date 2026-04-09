@@ -1,6 +1,8 @@
 # ---------- Base Image ----------
 FROM python:3.13-slim
 
+ENV API_KEY=1
+
 # ---------- Install uv ----------
 RUN pip install --no-cache-dir uv
 
