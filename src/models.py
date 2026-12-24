@@ -11,3 +11,4 @@ class CheckUpdateResponse(BaseModel):
     download_url: str
     sha256: str = ""
     signature: str = ""
+    release_notes: str = ""

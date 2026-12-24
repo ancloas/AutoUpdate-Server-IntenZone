@@ -7,7 +7,7 @@ desktop app. It stores no release binary and no database.
 
 - `POST /check_update` with `{"current_version": "1.0.1"}`
 - Returns `update_available`, `latest_version`, `download_url`, `sha256`,
-  `signature` from `update_manifest.json`.
+  `signature`, and signed `release_notes` from `update_manifest.json`.
 
 ## One-time key setup
 
@@ -30,10 +30,11 @@ commit it) and prints the public key line to embed in Focus-App's
 ```powershell
 .\.venv\Scripts\python.exe scripts\sign_release.py `
     --exe ..\Focus-App\release\Intenzone_vX.Y.Z.exe `
-    --version X.Y.Z
+    --version X.Y.Z `
+    --notes-file release_notes\X.Y.Z.md
 ```
 
-This computes the executable SHA-256, signs the canonical manifest with Ed25519,
-and writes `update_manifest.json`.
+This computes the executable SHA-256, signs the canonical manifest (including
+the release notes) with Ed25519, and writes `update_manifest.json`.
 
 3. Commit and push `update_manifest.json`; Render redeploys automatically.

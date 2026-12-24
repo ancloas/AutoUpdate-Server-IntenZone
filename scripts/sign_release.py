@@ -32,10 +32,13 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def canonical_manifest_bytes(latest_version: str, download_url: str, sha256: str) -> bytes:
+def canonical_manifest_bytes(
+    latest_version: str, download_url: str, sha256: str, release_notes: str = ""
+) -> bytes:
     payload = {
         "download_url": download_url,
         "latest_version": latest_version,
+        "release_notes": release_notes,
         "sha256": sha256,
     }
     return json.dumps(
@@ -67,6 +70,17 @@ def main() -> int:
         "--out",
         type=Path,
         default=REPO_ROOT / "update_manifest.json",
+    )
+    parser.add_argument(
+        "--release-notes",
+        default="",
+        help="Inline release notes text (signed and shown before updating).",
+    )
+    parser.add_argument(
+        "--notes-file",
+        type=Path,
+        default=None,
+        help="Read release notes from a UTF-8 text/markdown file.",
     )
     args = parser.parse_args()
 
@@ -101,14 +115,27 @@ def main() -> int:
         print("Private key is not an Ed25519 key.")
         return 1
 
+    if args.release_notes and args.notes_file:
+        print("Use either --release-notes or --notes-file, not both.")
+        return 1
+    release_notes = args.release_notes or ""
+    if args.notes_file is not None:
+        notes_path = args.notes_file.expanduser().resolve()
+        if not notes_path.is_file():
+            print(f"Release notes file not found: {notes_path}")
+            return 1
+        release_notes = notes_path.read_text(encoding="utf-8").strip()
+    release_notes = release_notes.strip()
+
     digest = sha256_file(exe_path)
     signature = private_key.sign(
-        canonical_manifest_bytes(version, download_url, digest)
+        canonical_manifest_bytes(version, download_url, digest, release_notes)
     )
     manifest = {
         "latest_version": version,
         "download_url": download_url,
         "sha256": digest,
+        "release_notes": release_notes,
         "signature": base64.b64encode(signature).decode("ascii"),
     }
     out_path = args.out.expanduser().resolve()
@@ -117,6 +144,7 @@ def main() -> int:
     print(f"Version: {version}")
     print(f"Download URL: {download_url}")
     print(f"SHA-256: {digest}")
+    print(f"Release notes: {len(release_notes)} character(s)")
     return 0
 
 

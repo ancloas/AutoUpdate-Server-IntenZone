@@ -29,6 +29,7 @@ def load_manifest() -> dict:
         "download_url": data["download_url"].strip(),
         "sha256": str(data.get("sha256") or "").strip(),
         "signature": str(data.get("signature") or "").strip(),
+        "release_notes": str(data.get("release_notes") or ""),
     }
 
 
@@ -65,4 +66,5 @@ async def check_update(request: CheckUpdateRequest):
         download_url=manifest["download_url"],
         sha256=manifest["sha256"],
         signature=manifest["signature"],
+        release_notes=manifest["release_notes"],
     )

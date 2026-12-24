@@ -1,6 +1,7 @@
 {
   "latest_version": "1.0.1",
   "download_url": "https://github.com/ancloas/IntenZone-Release/releases/download/v1.0.1/Intenzone_v1.0.1.exe",
-  "sha256": "1486bdbfded4d5b3ec09bde493d1bfaa66835c12debef47ef9e477a84cb644f1",
-  "signature": "eGb+EvstqhUV9eXKHtwALU9hlH1JZZsfMuunPFYLgcysV2sbBIWiodAwrLz5tfhdK7soBjvnW9VSBboRKzxiAw=="
+  "sha256": "7ffb104c1f8dc61e390a03dffb674540c8513b97c0f759f062bbae8b266e4826",
+  "release_notes": "IntenZone 1.0.1\n\nSecurity\n- Updates are now verified with a signed release manifest and SHA-256 fingerprint before installation.\n\nPerformance and reliability\n- Faster startup and a smoother focus timer.\n- Lighter background activity and more reliable session end / shutdown cleanup.\n- Improved update download and retry handling.\n\nPrivacy\n- No changes to how your data is stored or what is collected.",
+  "signature": "17Syf311eOU2fOGXPgWOmpHzR8FI57qzYKcsP0gksZ/mkac1Rcf8kE0erNG3lX/rIjK1ZulOPN70AJgly5cDDg=="
 }
