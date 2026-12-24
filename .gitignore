@@ -9,3 +9,5 @@ wheels/
 # Virtual environments
 .venv
 .env
+update_private_key.pem
+*.private.pem
