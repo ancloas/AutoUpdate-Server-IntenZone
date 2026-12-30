@@ -1,0 +1,12 @@
+.git
+.venv
+.vscode
+__pycache__
+*.pyc
+debug.log
+scripts/
+src/test.py
+release_notes/
+README.md
+.python-version
+*.pem

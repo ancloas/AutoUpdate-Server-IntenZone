@@ -1,8 +1,8 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class CheckUpdateRequest(BaseModel):
-    current_version: str
+    current_version: str = Field(..., min_length=1, max_length=64)
 
 
 class CheckUpdateResponse(BaseModel):
