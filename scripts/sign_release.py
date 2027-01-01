@@ -1,7 +1,7 @@
-"""Create the signed update_manifest.json for a release.
+r"""Create the signed update_manifest.json for a release.
 
 Usage:
-    python scripts/sign_release.py --exe ..\\Focus-App\\release\\Intenzone_v1.0.1.exe --version 1.0.1
+    python scripts/sign_release.py --exe ..\Focus-App\release\v_1.0.2\intenzone.exe --version 1.0.2
 
 The private key defaults to ~/.intenzone/update_private_key.pem. The script
 computes the executable's SHA-256, signs the canonical manifest payload with
@@ -97,7 +97,7 @@ def main() -> int:
     else:
         download_url = (
             f"https://github.com/{args.repo}/releases/download/"
-            f"v{version}/Intenzone_v{version}.exe"
+            f"v{version}/intenzone.exe"
         )
     if not download_url.startswith("https://"):
         print("Download URL must use HTTPS.")

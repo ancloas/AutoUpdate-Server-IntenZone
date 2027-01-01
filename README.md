@@ -23,13 +23,13 @@ commit it) and prints the public key line to embed in Focus-App's
 
 ## Publishing a release
 
-1. Build / upload `Intenzone_vX.Y.Z.exe` to the GitHub Releases repo
+1. Build / upload `intenzone.exe` to the GitHub Releases repo
    (`ancloas/IntenZone-Release`, tag `vX.Y.Z`).
 2. Sign the manifest locally:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\sign_release.py `
-    --exe ..\Focus-App\release\Intenzone_vX.Y.Z.exe `
+    --exe ..\Focus-App\release\v_X.Y.Z\intenzone.exe `
     --version X.Y.Z `
     --notes-file release_notes\X.Y.Z.md
 ```
